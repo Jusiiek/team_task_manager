@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: cassandra
+    restart: unless-stopped
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=${CASSANDRA_CLUSTER_NAME}
+      - CASSANDRA_NUM_TOKENS=16
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    networks:
+      - cassandra_net
+
+volumes:
+  cassandra_data:
+
+networks:
+  cassandra_net:
+    driver: bridge
